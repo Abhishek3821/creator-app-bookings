@@ -26,7 +26,7 @@ After signing in you land on **Bookings**:
 
 - **Intro** (until you save your hours once): "Set up bookings" or "Set hours & prices" opens Availability.
 - **Availability**: tick days on and off, click a time block to change or remove it, "+" to add one (times already in use are greyed out), "Copy" to copy a day's hours to other days, add or remove unavailable days (the calendar warns about calls already booked on those days), booking rules, and "Save availability", which turns on only when something changed. Leaving with unsaved changes asks first.
-- **Calls** (shown after the first save, or at `/bookings/calls`): Brands / Fans toggle, requests with Accept, Decline (with reason, message and refund note, plus Undo) and View details (side panel), upcoming calls with a "⋯" menu to cancel, next call card and booking link.
+- **Calls** (shown after the first save, or at `/bookings/calls`): fan requests with Accept, Decline (with reason, message and refund note, plus Undo) and View details (side panel), upcoming calls with a "⋯" menu to cancel, and the next call card. "View all" on the AI banner switches to brand requests.
 
 Sign-in state and saved availability are kept in `localStorage`. Use "Sign out" from the account menu at the bottom of the sidebar to start again.
 

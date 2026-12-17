@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
-  ArrowUpRight, Broadcast, CalendarBlank, CaretRight, Clock, Copy, DotsThree, Handshake,
-  LinkSimple, Phone, Sparkle, TrendUp, VideoCamera,
+  Broadcast, CalendarBlank, CaretRight, Clock, DotsThree, Phone, Sparkle, TrendUp, VideoCamera,
 } from '@phosphor-icons/react'
 import RequestCard from './RequestCard'
 import DetailsPanel from './DetailsPanel'
@@ -21,7 +20,7 @@ const STATS = [
 // C1 / C36 / C23 · Calls landing with requests, upcoming calls and the side column
 export default function Calls() {
   const navigate = useNavigate()
-  const { requests, upcoming, acceptRequest, declineRequest, cancelCall, showToast } = useBookings()
+  const { requests, upcoming, acceptRequest, declineRequest, cancelCall } = useBookings()
   const [audience, setAudience] = useState('fans')
   const [viewing, setViewing] = useState(null)
   const [declining, setDeclining] = useState(null)
@@ -29,11 +28,6 @@ export default function Calls() {
 
   const list = requests.filter((r) => r.audience === audience)
   const nextCall = upcoming.find((c) => c.today) || upcoming[0]
-
-  const copyLink = () => {
-    navigator.clipboard?.writeText('https://creator.link/aisha').catch(() => {})
-    showToast({ title: 'Link copied', sub: 'creator.link/aisha' })
-  }
 
   return (
     <div className="page calls-page">
@@ -45,9 +39,6 @@ export default function Calls() {
         <div className="header-actions">
           <button className="btn btn-light btn-md" onClick={() => navigate('/bookings/availability')}>
             <CalendarBlank size={16} /> Manage availability &amp; Pricing
-          </button>
-          <button className="btn btn-dark btn-md brand-call-btn" onClick={() => showToast({ title: 'Brand call', sub: 'Pick a brand from Brands & Work to schedule a call.' })}>
-            <Handshake size={16} /> Schedule a brand call
           </button>
         </div>
       </header>
@@ -68,6 +59,7 @@ export default function Calls() {
       <div className="calls-body">
         <div className="calls-main">
           <div className="toggle-row">
+            {audience === 'brands' && (
             <div className="seg" role="tablist" aria-label="Who booked">
               {['brands', 'fans'].map((a) => (
                 <button key={a} role="tab" aria-selected={audience === a} className={audience === a ? 'on' : ''} onClick={() => setAudience(a)}>
@@ -75,6 +67,7 @@ export default function Calls() {
                 </button>
               ))}
             </div>
+            )}
             <span className="spacer" />
             <button className="link-btn" onClick={() => setShowPast((s) => !s)}>
               {showPast ? 'Current calls' : 'Past calls'} <CaretRight size={12} />
@@ -142,23 +135,11 @@ export default function Calls() {
             </div>
           )}
 
-          <button className="ai-banner" onClick={() => showToast({ title: 'AI agent', sub: 'Summaries of brand chats will open here.' })}>
+          <button className="ai-banner" onClick={() => { setShowPast(false); setAudience('brands') }}>
             <Sparkle size={16} />
             <span>Your AI agent spoke with 2 brands — Zomato and Lenskart</span>
             <span className="ai-view">View all <CaretRight size={12} /></span>
           </button>
-
-          <div className="card link-card">
-            <p className="lc-title">Your booking link</p>
-            <p className="lc-sub">One link for everyone — bio, stories, emails, media kit. Fans and brands book from the same hours and tell us who they are when booking.</p>
-            <div className="lc-row">
-              <LinkSimple size={14} />
-              <span>creator.link/aisha</span>
-              <button className="lc-copy" onClick={copyLink}><Copy size={12} /> Copy</button>
-            </div>
-            <a className="link-btn" href="#" onClick={(e) => e.preventDefault()}>Preview booking page <ArrowUpRight size={12} /></a>
-          </div>
-
         </aside>
       </div>
 

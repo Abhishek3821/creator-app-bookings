@@ -1,4 +1,4 @@
-import { CalendarBlank, CaretRight, Check, Clock } from '@phosphor-icons/react'
+import { CalendarBlank, CaretRight, Clock } from '@phosphor-icons/react'
 import { Avatar, CallTypeIcon } from './shared'
 import { formatINR } from '../data/mock'
 
@@ -21,12 +21,11 @@ export default function RequestCard({ req, selected, onView, onDecline, onAccept
       </div>
       <p className="req-when"><CalendarBlank size={14} /> {req.date} · {req.time}</p>
       {req.conflict && <p className="req-conflict"><Clock size={11} /> {req.conflict}</p>}
-      {req.message && <p className="req-quote">“{req.message}”</p>}
       <div className="req-actions">
         <button className="link-btn" onClick={onView}>View details <CaretRight size={12} /></button>
         <span className="spacer" />
         <button className="btn btn-light btn-sm" onClick={onDecline}>Decline</button>
-        <button className="btn btn-dark btn-sm" onClick={onAccept}><Check size={14} /> Accept</button>
+        <button className="btn btn-dark btn-sm" onClick={onAccept}>Accept</button>
       </div>
     </article>
   )

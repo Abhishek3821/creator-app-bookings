@@ -17,7 +17,7 @@
 .calls-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
 .header-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
 .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.stat-card { border: 1px solid #ededed; border-radius: 7px; padding: 10px 10px 18px; display: flex; flex-direction: column; gap: 16px; }
+.stat-card { border: 1px solid #ededed; border-radius: 7px; padding: 10px 10px 26px; display: flex; flex-direction: column; gap: 16px; }
 .stat-inner { background: #f5f5f5; border-radius: 4px; padding: 8px 10px; height: 64px; }
 .stat-label { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #757575; }
 .stat-icon { width: 16px; height: 16px; border-radius: 4px; background: #e5deeb; color: #7b5aa6; display: grid; place-items: center; }
@@ -139,6 +139,7 @@
 .modal-head p { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
 .modal-head .icon-btn { margin: -4px -4px 0 0; }
 .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.modal-footer .btn-md { padding-top: 10px; padding-bottom: 10px; }
 
 .reason-group { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .reason-group legend { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 10px; padding: 0; }
@@ -151,7 +152,7 @@
 .msg-help { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
 .textarea-wrap { border: 1px solid var(--border-default); border-radius: 10px; padding: 12px 14px 10px; display: flex; flex-direction: column; }
 .textarea-wrap:focus-within { border: 1.5px solid var(--ink); padding: 11.5px 13.5px 9.5px; }
-.textarea-wrap textarea { border: 0; outline: none; resize: none; font-size: 14px; line-height: 21px; color: var(--text-primary); }
+.textarea-wrap textarea { border: 0; outline: none; resize: none; min-height: 46px; font-size: 14px; line-height: 21px; color: var(--text-primary); }
 .textarea-wrap textarea::placeholder { color: var(--text-placeholder); }
 .counter { align-self: flex-end; font-size: 11px; color: var(--text-muted); }
 .check-row { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; position: relative; }
@@ -161,7 +162,7 @@
 .check-row input:focus-visible + .checkbox { outline: 2px solid #6b5bff; outline-offset: 2px; }
 .check-title { display: block; font-size: 14px; font-weight: 500; color: var(--ink); }
 .check-sub { display: block; font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-.info-box { display: flex; align-items: center; gap: 10px; background: var(--surface-muted); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: var(--text-primary); }
+.info-box { display: flex; align-items: center; gap: 10px; background: var(--surface-muted); border-radius: 10px; padding: 10px 14px; font-size: 12px; color: var(--text-primary); }
 
 @media (max-width: 1100px) {
   .calls-body { grid-template-columns: 1fr; }

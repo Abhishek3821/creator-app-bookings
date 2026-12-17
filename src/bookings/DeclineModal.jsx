@@ -35,7 +35,7 @@ export default function DeclineModal({ req, onClose, onConfirm }) {
         <label htmlFor="decline-msg">Message for {first} <span>(optional)</span></label>
         <p className="msg-help">{first} will see this. A short note on why helps.</p>
         <div className="textarea-wrap">
-          <textarea id="decline-msg" rows={3} maxLength={300} value={message} onChange={(e) => setMessage(e.target.value)}
+          <textarea id="decline-msg" rows={2} maxLength={300} value={message} onChange={(e) => setMessage(e.target.value)}
             placeholder={`e.g. “So sorry ${first}, I’m travelling that day — would love to chat another time!”`} />
           <span className="counter">{message.length} / 300</span>
         </div>

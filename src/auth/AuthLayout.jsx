@@ -4,7 +4,7 @@ import Landing from '../pages/Landing'
 // The first step uses a lighter blur, the later steps a stronger one (as in Figma).
 export default function AuthLayout({ children, strongBlur = false }) {
   return (
-    <div className="auth-screen">
+    <div className={`auth-screen ${strongBlur ? 'strong' : ''}`}>
       <Landing inert />
       <div className={`auth-overlay ${strongBlur ? 'strong' : ''}`}>
         {children}

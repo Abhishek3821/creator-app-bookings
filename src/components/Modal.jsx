@@ -13,7 +13,7 @@ export default function Modal({ onClose, children, labelledBy, top = 245, width 
       <div
         className={`modal ${className}`}
         role="dialog" aria-modal="true" aria-labelledby={labelledBy}
-        style={{ marginTop: `min(${top}px, 12vh)`, width }}
+        style={{ marginTop: `min(${top}px, max(24px, calc(100vh - 640px)))`, width }}
       >
         {children}
       </div>

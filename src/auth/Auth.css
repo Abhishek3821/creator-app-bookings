@@ -9,7 +9,7 @@
 .auth-overlay.strong { background: rgba(255, 255, 255, 0.5); }
 
 .auth-card {
-  width: 560px; max-width: 100%; background: #fff; border: 1px solid var(--border-default);
+  width: 560px; max-width: 100%; background: var(--surface-white); border: 1px solid var(--border-default);
   border-radius: var(--radius-card); box-shadow: var(--shadow-md);
   display: flex; flex-direction: column; font-family: var(--font-geist);
 }
@@ -18,11 +18,10 @@
 .auth-section.bottom { padding: 32px 48px 48px; display: flex; flex-direction: column; gap: 12px; }
 .auth-divider { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
 
-/* The Figma file shows an empty (transparent) image here, so the checker pattern mirrors it */
 .brand-mark { display: block; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
 .auth-section.top .brand-mark svg { display: none; }
 .auth-section.top .brand-mark {
-  background: repeating-conic-gradient(#e6e6e6 0% 25%, #f7f7f7 0% 50%) 0 0 / 8px 8px;
+  background: repeating-conic-gradient(var(--checker-a) 0% 25%, var(--checker-b) 0% 50%) 0 0 / 8px 8px;
 }
 
 .auth-heading { display: flex; flex-direction: column; gap: 8px; width: 100%; }
@@ -41,7 +40,7 @@
 
 .textfield {
   display: flex; align-items: center; height: 56px; padding: 0 16px; gap: 8px;
-  background: #fff; border: 1px solid var(--border-default); border-radius: var(--radius-sm);
+  background: var(--surface-white); border: 1px solid var(--border-default); border-radius: var(--radius-sm);
   transition: border-color .15s, box-shadow .15s;
 }
 .textfield:focus-within { border-color: var(--ink); }
@@ -54,10 +53,10 @@
 .helper { font-family: var(--font-inter); font-size: 12px; line-height: 16px; color: var(--text-tertiary); margin-top: -4px; }
 
 .auth-btn {
-  width: 100%; height: 48px; border-radius: var(--radius-sm); background: var(--ink); color: #fff;
+  width: 100%; height: 48px; border-radius: var(--radius-sm); background: var(--ink); color: var(--text-on-dark);
   font-size: 15px; font-weight: 500; transition: background .15s;
 }
-.auth-btn:hover:not(:disabled) { background: #2b2a31; }
+.auth-btn:hover:not(:disabled) { background: var(--ink-hover); }
 .auth-btn:disabled { background: var(--disabled-bg); color: var(--disabled-text); }
 
 .social-btn {
@@ -65,7 +64,7 @@
   background: var(--action-secondary); border: 1px solid var(--border-default); border-radius: 12px;
   padding: 8px 24px; font-size: 15px; line-height: 24px; font-weight: 500; color: var(--ink);
 }
-.social-btn:hover { background: #f3f2ee; }
+.social-btn:hover { background: var(--hover-warm); }
 
 .back-btn { width: 24px; height: 24px; display: grid; place-items: center; color: var(--text-secondary); margin-bottom: -6px; }
 .back-btn:hover { color: var(--ink); }
@@ -83,7 +82,7 @@
 .otp { display: flex; gap: 12px; }
 .otp input {
   width: 56px; height: 56px; text-align: center; font-size: 20px; font-weight: 500;
-  border: 1px solid var(--border-default); border-radius: var(--radius-sm); outline: none; background: #fff;
+  border: 1px solid var(--border-default); border-radius: var(--radius-sm); outline: none; background: var(--surface-white);
 }
 .otp input:focus { border-color: var(--ink); }
 .otp.has-error input { border: 1.5px solid var(--error); color: var(--error); }
@@ -93,20 +92,19 @@
 .resend button:hover { text-decoration: underline; }
 .resend.center { text-align: center; font-family: var(--font-inter); font-size: 13px; color: var(--text-tertiary); }
 
-/* 3f profile */
 .profile-card {
-  width: 440px; max-width: 100%; background: #fff; border-radius: 16px; padding: 48px 40px;
+  width: 440px; max-width: 100%; background: var(--surface-white); border-radius: 16px; padding: 48px 40px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06); display: flex; flex-direction: column; align-items: center; gap: 24px;
   font-family: var(--font-inter);
 }
 .profile-head { text-align: center; display: flex; flex-direction: column; gap: 20px; }
 .profile-head h1 { font-size: 28px; line-height: 34px; font-weight: 700; color: var(--text-primary); }
 .profile-head p { font-size: 14px; line-height: 20px; color: var(--text-secondary); }
-.avatar-picker { position: relative; width: 90px; height: 90px; border-radius: 50%; background: #d9d9d9; display: grid; place-items: center; }
+.avatar-picker { position: relative; width: 90px; height: 90px; border-radius: 50%; background: var(--avatar-bg); color: var(--avatar-icon); display: grid; place-items: center; }
 .avatar-picker img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .avatar-plus {
   position: absolute; right: 2px; bottom: 2px; width: 22px; height: 22px; border-radius: 50%;
-  background: var(--ink); color: #fff; display: grid; place-items: center; border: 2px solid #fff;
+  background: var(--ink); color: var(--text-on-dark); display: grid; place-items: center; border: 2px solid var(--surface-white);
 }
 .profile-fields { width: 100%; display: flex; flex-direction: column; gap: 24px; }
 .name-row { display: flex; gap: 12px; }

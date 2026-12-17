@@ -5,7 +5,7 @@ import HoursRow from './HoursRow'
 import UnavailableModal from './UnavailableModal'
 import { rangeLabel } from '../data/dates'
 import Modal from '../components/Modal'
-import { useBookings } from '../context/BookingsContext'
+import { useBookings } from '../context/bookings'
 import { DAYS, INITIAL_RULES, RULE_OPTIONS } from '../data/mock'
 
 const TIMEZONES = ['Asia/Kolkata (IST)', 'Asia/Dubai (GST)', 'Europe/London (GMT)', 'America/New_York (EST)']
@@ -15,7 +15,6 @@ const RULES = [
   { key: 'bookUpTo', label: 'Book up to' },
 ]
 
-// C5 · Availability: weekly hours, unavailable days, booking rules
 export default function Availability() {
   const navigate = useNavigate()
   const store = useBookings()
@@ -27,7 +26,6 @@ export default function Availability() {
   const [addingDays, setAddingDays] = useState(false)
 
   const dirty = JSON.stringify([hours, rules, unavailable]) !== JSON.stringify([store.hours, store.rules, store.unavailable])
-  // C41 · ask before leaving with unsaved changes
   const blocker = useBlocker(({ currentLocation, nextLocation }) => dirty && !saving && currentLocation.pathname !== nextLocation.pathname)
 
   useEffect(() => {
@@ -38,7 +36,6 @@ export default function Availability() {
 
   const save = () => new Promise((resolve) => {
     setSaving(true)
-    // Fake network delay so the "Saving…" state (C40) is visible
     setTimeout(() => {
       store.setHours(hours); store.setRules(rules); store.setUnavailable(unavailable)
       const first = !store.setupDone

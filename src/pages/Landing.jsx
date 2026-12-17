@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import './Landing.css'
 
-// Lo-fi landing page from the Figma file. It also sits blurred behind the sign-in card.
 export default function Landing({ inert = false }) {
   return (
     <div className="landing" aria-hidden={inert || undefined} inert={inert || undefined}>

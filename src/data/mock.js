@@ -1,4 +1,3 @@
-// Mock data used in place of a backend. Values follow the Figma frames.
 
 export const MOCK_USERS = {
   'aanya@example.com': { password: 'Password@123', firstName: 'Aanya', lastName: 'Kapoor', username: 'aanya' },
@@ -75,7 +74,6 @@ export const INITIAL_UPCOMING = [
   { id: 'c3', name: 'Meera Iyer', initial: 'M', day: 'SAT', date: '10', time: '12:00 – 12:30 PM', type: 'Video', duration: 30, price: 1500 },
 ]
 
-// Booked calls that fall inside October 2026, used to warn when blocking days
 export const BOOKED_CALLS = [
   { name: 'Ananya Rao', date: '2026-10-21', label: 'Wed, Oct 21 · 6:00 PM · Voice' },
   { name: 'Mamaearth', date: '2026-10-22', label: 'Thu, Oct 22 · 2:00 PM · Video' },
@@ -83,7 +81,6 @@ export const BOOKED_CALLS = [
 
 export const formatINR = (n) => '₹' + n.toLocaleString('en-IN')
 
-// 30-minute time options from 6:00 AM to 11:30 PM
 export const TIME_OPTIONS = Array.from({ length: 36 }, (_, i) => {
   const mins = 6 * 60 + i * 30
   const h = Math.floor(mins / 60), m = mins % 60
@@ -97,7 +94,6 @@ export function to12h(t, withPeriod = true) {
   return `${hh}:${String(m).padStart(2, '0')}${withPeriod ? ' ' + period : ''}`
 }
 
-// "10:00 AM – 1:00 PM", or "3:00 – 6:00 PM" when both ends share AM/PM (as in Figma)
 export function formatSlot([a, b]) {
   const sameHalf = (Number(a.split(':')[0]) >= 12) === (Number(b.split(':')[0]) >= 12)
   return sameHalf ? `${to12h(a, false)} – ${to12h(b)}` : `${to12h(a)} – ${to12h(b)}`

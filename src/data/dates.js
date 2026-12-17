@@ -1,4 +1,3 @@
-// The mock "today" matches the Figma frame, where Oct 1–11 are already in the past
 export const MOCK_TODAY = '2026-10-12'
 export const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']

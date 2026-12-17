@@ -4,7 +4,7 @@ import {
   BookOpen, CalendarBlank, CaretDown, CaretRight, CaretUp, ChartBar, ChatCircleDots,
   Handshake, House, Images, Lightning, SignOut, Wallet,
 } from '@phosphor-icons/react'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/auth'
 
 const GROUPS = [
   { label: 'OVERVIEW', items: [
@@ -44,7 +44,7 @@ export default function Sidebar() {
       <div className="sb-website">
         <p className="sb-caption">YOUR WEBSITE</p>
         <a className="sb-site-pill" href="#" onClick={(e) => e.preventDefault()}>
-          <span className="sb-avatar">{initials(user?.firstName ? name : 'Aanya Kapoor')}</span>
+          <span className="sb-avatar">{user?.photo ? <img src={user.photo} alt="" /> : initials(user?.firstName ? name : 'Aanya Kapoor')}</span>
           <span className="sb-site-url">creators.app/{handle}</span>
           <CaretRight size={14} />
         </a>
@@ -74,7 +74,7 @@ export default function Sidebar() {
           </div>
         )}
         <button className="sb-account" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-haspopup="menu">
-          <span className="sb-avatar">{initials(name)}</span>
+          <span className="sb-avatar">{user?.photo ? <img src={user.photo} alt="" /> : initials(name)}</span>
           <span className="sb-account-text">
             <span className="sb-account-name">{name}</span>
             <span className="sb-account-email">{email}</span>

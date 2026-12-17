@@ -28,16 +28,17 @@ After signing in you land on **Bookings**:
 - **Availability**: tick days on and off, click a time block to change or remove it, "+" to add one (times already in use are greyed out), "Copy" to copy a day's hours to other days, add or remove unavailable days (the calendar warns about calls already booked on those days), booking rules, and "Save availability", which turns on only when something changed. Leaving with unsaved changes asks first.
 - **Calls** (shown after the first save, or at `/bookings/calls`): fan requests with Accept, Decline (with reason, message and refund note, plus Undo) and View details (side panel), upcoming calls with a "⋯" menu to cancel, and the next call card. "View all" on the AI banner switches to brand requests.
 
-Sign-in state and saved availability are kept in `localStorage`. Use "Sign out" from the account menu at the bottom of the sidebar to start again.
+Sign-in state (including the profile photo) and saved availability are kept in `localStorage`. Use "Sign out" from the account menu at the bottom of the sidebar to start again.
 
 ## Structure
 
 ```
 src/
-  auth/            sign-in steps (email/phone, password, create password, code, reset, profile)
+  auth/            one file per sign-in step (email/phone, password, create password, code, reset, profile), shared parts
   bookings/        intro, calls, request card, details panel, decline modal, availability, hours row, unavailable-days modal
   components/      modal, toast, logos
   context/         auth and bookings state (React context)
+  routes.jsx       routes, with guards.jsx for sign-in checks
   dashboard/       sidebar and page layout
   data/            mock data and date helpers
   pages/           landing page (also shown blurred behind the sign-in card)

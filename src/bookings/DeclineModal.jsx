@@ -5,7 +5,6 @@ import { formatINR } from '../data/mock'
 
 const REASONS = ["I'm not available then", 'Not something I offer', 'Fully booked this week', 'Other']
 
-// C36 · Decline a request
 export default function DeclineModal({ req, onClose, onConfirm }) {
   const [reason, setReason] = useState(REASONS[0])
   const [message, setMessage] = useState('')

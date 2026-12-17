@@ -1,7 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { INITIAL_HOURS, INITIAL_REQUESTS, INITIAL_RULES, INITIAL_UNAVAILABLE, INITIAL_UPCOMING } from '../data/mock'
+import { BookingsContext } from './bookings'
 
-const BookingsContext = createContext(null)
 const KEY = 'creators.bookings'
 
 function load() {
@@ -14,15 +14,14 @@ export function BookingsProvider({ children }) {
   const [hours, setHours] = useState(saved.hours ?? INITIAL_HOURS)
   const [rules, setRules] = useState(saved.rules ?? INITIAL_RULES)
   const [unavailable, setUnavailable] = useState(saved.unavailable ?? INITIAL_UNAVAILABLE)
-  const [barter, setBarter] = useState(saved.barter ?? true)
   const [requests, setRequests] = useState(INITIAL_REQUESTS)
   const [upcoming, setUpcoming] = useState(INITIAL_UPCOMING)
   const [toast, setToast] = useState(null)
   const timer = useRef()
 
   useEffect(() => {
-    localStorage.setItem(KEY, JSON.stringify({ setupDone, hours, rules, unavailable, barter }))
-  }, [setupDone, hours, rules, unavailable, barter])
+    localStorage.setItem(KEY, JSON.stringify({ setupDone, hours, rules, unavailable }))
+  }, [setupDone, hours, rules, unavailable])
 
   const showToast = useCallback((t) => {
     clearTimeout(timer.current)
@@ -33,7 +32,6 @@ export function BookingsProvider({ children }) {
   const acceptRequest = (id) => {
     const req = requests.find((r) => r.id === id)
     if (!req) return
-    // Accepting gives this person the slot; other requests for the same time drop out
     setRequests((rs) => rs.filter((r) => r.id !== id))
     setUpcoming((u) => [...u, {
       id: 'c-' + id, name: req.name, initial: req.initial,
@@ -66,10 +64,8 @@ export function BookingsProvider({ children }) {
 
   const value = {
     setupDone, setSetupDone, hours, setHours, rules, setRules, unavailable, setUnavailable,
-    barter, setBarter, requests, upcoming, acceptRequest, declineRequest, cancelCall,
-    toast, showToast, hideToast: () => setToast(null),
+    requests, upcoming, acceptRequest, declineRequest, cancelCall,
+    toast, showToast,
   }
   return <BookingsContext.Provider value={value}>{children}</BookingsContext.Provider>
 }
-
-export const useBookings = () => useContext(BookingsContext)

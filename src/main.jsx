@@ -13,7 +13,7 @@ import '@fontsource/manrope/500.css'
 import '@fontsource/manrope/600.css'
 import './styles/tokens.css'
 import './index.css'
-import { router } from './App.jsx'
+import { router } from './router'
 import { AuthProvider } from './context/AuthContext.jsx'
 import { BookingsProvider } from './context/BookingsContext.jsx'
 

@@ -5,15 +5,15 @@
   align-items: center; overflow: hidden; position: relative;
 }
 .hero-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
-.hero-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #aaa8b4; }
-.intro-hero h2 { font-size: 38px; line-height: 46px; font-weight: 600; color: #fff; margin-top: 16px; letter-spacing: -0.4px; }
+.hero-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 2px; color: var(--hero-eyebrow); }
+.intro-hero h2 { font-size: 38px; line-height: 46px; font-weight: 600; color: var(--text-on-dark); margin-top: 16px; letter-spacing: -0.4px; }
 .hero-body { font-size: 16px; line-height: 25px; color: var(--ink-soft); max-width: 520px; margin-top: 20px; }
 .hero-cta {
-  display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--ink);
+  display: inline-flex; align-items: center; gap: 8px; background: var(--surface-white); color: var(--ink);
   padding: 14px 22px; border-radius: 12px; font-size: 15px; font-weight: 600; margin-top: 24px;
 }
-.hero-cta:hover { background: #f1f0ec; }
-.hero-note { font-size: 13px; color: #9695a0; margin-top: 20px; }
+.hero-cta:hover { background: var(--surface-base); }
+.hero-note { font-size: 13px; color: var(--hero-note); margin-top: 20px; }
 
 .hero-visual { position: relative; width: 360px; height: 300px; flex-shrink: 0; }
 .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.09); left: 50%; top: 50%; transform: translate(-50%, -50%); }
@@ -21,7 +21,7 @@
 .ring.r2 { width: 300px; height: 300px; }
 .ring.r3 { width: 180px; height: 180px; }
 .hero-req {
-  position: absolute; left: 50px; top: 60px; width: 260px; background: #fff; border-radius: 14px; padding: 16px;
+  position: absolute; left: 50px; top: 60px; width: 260px; background: var(--surface-white); border-radius: 14px; padding: 16px;
   transform: rotate(3deg); filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.25)); display: flex; flex-direction: column; gap: 12px;
 }
 .hero-req-top { display: flex; align-items: center; gap: 10px; }
@@ -32,9 +32,9 @@
 .hero-req-actions { display: flex; gap: 8px; }
 .hr-btn { flex: 1; text-align: center; padding: 8px 0; border-radius: 10px; font-size: 13px; font-weight: 600; }
 .hr-btn.light { border: 1px solid var(--border-default); color: var(--ink); }
-.hr-btn.dark { background: var(--ink); color: #fff; }
+.hr-btn.dark { background: var(--ink); color: var(--text-on-dark); }
 .hero-tag {
-  position: absolute; left: 150px; top: 210px; display: inline-flex; align-items: center; gap: 6px; background: #fff;
+  position: absolute; left: 150px; top: 210px; display: inline-flex; align-items: center; gap: 6px; background: var(--surface-white);
   color: var(--ink); border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 600;
 }
 

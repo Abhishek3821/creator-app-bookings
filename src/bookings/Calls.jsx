@@ -7,7 +7,7 @@ import RequestCard from './RequestCard'
 import DetailsPanel from './DetailsPanel'
 import DeclineModal from './DeclineModal'
 import { Avatar, CallTypeIcon } from './shared'
-import { useBookings } from '../context/BookingsContext'
+import { useBookings } from '../context/bookings'
 import { formatINR } from '../data/mock'
 
 const STATS = [
@@ -17,7 +17,6 @@ const STATS = [
   { label: 'Total bookings', icon: CalendarBlank },
 ]
 
-// C1 / C36 / C23 · Calls landing with requests, upcoming calls and the side column
 export default function Calls() {
   const navigate = useNavigate()
   const { requests, upcoming, acceptRequest, declineRequest, cancelCall } = useBookings()

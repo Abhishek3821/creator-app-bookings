@@ -1,4 +1,3 @@
-// Brand marks drawn in code, because Figma image assets can't be exported here.
 
 export function BrandMark({ size = 72 }) {
   return (

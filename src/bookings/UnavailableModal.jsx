@@ -20,7 +20,6 @@ export default function UnavailableModal({ existing, onClose, onAdd }) {
   const pick = (d) => {
     if (!range.start || range.end) return setRange({ start: d, end: null })
     if (d < range.start) return setRange({ start: d, end: null })
-    // A range can't run across days that are already unavailable
     const crosses = existing.some((u) => u.start > range.start && u.start <= d)
     setRange(crosses ? { start: d, end: null } : { start: range.start, end: d })
   }

@@ -18,7 +18,6 @@ function usePopover() {
 
 const overlaps = (slots, skip, [a, b]) => slots.some(([s, e], i) => i !== skip && a < e && b > s)
 
-// C25 · Edit one time block. Times already used by another block are greyed out.
 function SlotEditor({ slots, index, onSave, onRemove, onClose }) {
   const isNew = index === slots.length
   const base = isNew ? defaultNewSlot(slots) : slots[index]
@@ -63,7 +62,6 @@ function defaultNewSlot(slots) {
   return [start, TIME_OPTIONS[TIME_OPTIONS.indexOf(start) + 2] || '23:30']
 }
 
-// C26 · Copy one day's hours to other days
 function CopyPopover({ day, hours, onApply, onClose }) {
   const [picked, setPicked] = useState([])
   const toggle = (d) => setPicked((p) => (p.includes(d) ? p.filter((x) => x !== d) : [...p, d]))

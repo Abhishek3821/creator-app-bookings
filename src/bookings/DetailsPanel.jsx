@@ -3,7 +3,6 @@ import { CalendarBlank, Clock, VideoCamera, Wallet, X } from '@phosphor-icons/re
 import { Avatar, CallTypeIcon } from './shared'
 import { formatINR } from '../data/mock'
 
-// C23 · "View details" side panel for a request
 export default function DetailsPanel({ req, onClose, onDecline, onAccept }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose()

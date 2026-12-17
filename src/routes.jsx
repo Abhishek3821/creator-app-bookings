@@ -1,35 +1,20 @@
-import { Navigate, Outlet, createBrowserRouter, useLocation } from 'react-router-dom'
+import { Navigate } from 'react-router-dom'
 import Landing from './pages/Landing'
-import {
-  CheckInboxStep, CreatePasswordStep, ForgotStep, PasswordStep, ProfileStep, SignInStep, VerifyStep,
-} from './auth/Auth'
-import DashboardLayout, { Placeholder } from './dashboard/DashboardLayout'
+import SignInStep from './auth/SignInStep'
+import PasswordStep from './auth/PasswordStep'
+import CreatePasswordStep from './auth/CreatePasswordStep'
+import VerifyStep from './auth/VerifyStep'
+import ForgotStep from './auth/ForgotStep'
+import CheckInboxStep from './auth/CheckInboxStep'
+import ProfileStep from './auth/ProfileStep'
+import { Placeholder } from './dashboard/DashboardLayout'
 import Intro from './bookings/Intro'
 import Calls from './bookings/Calls'
 import Availability from './bookings/Availability'
-import { useAuth } from './context/AuthContext'
-import { useBookings } from './context/BookingsContext'
+import { BookingsHome, RedirectIfSignedIn, RequireAuth } from './guards'
 import './bookings/Intro.css'
 import './bookings/Bookings.css'
 import './bookings/Availability.css'
-
-function RequireAuth() {
-  const { user } = useAuth()
-  const location = useLocation()
-  if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />
-  return <DashboardLayout />
-}
-
-function RedirectIfSignedIn() {
-  const { user } = useAuth()
-  return user ? <Navigate to="/bookings" replace /> : <Outlet />
-}
-
-// Intro until hours are saved once, then the calls view
-function BookingsHome() {
-  const { setupDone } = useBookings()
-  return setupDone ? <Calls /> : <Intro />
-}
 
 const SECTIONS = [
   ['home', 'Home'], ['messages', 'Messages'], ['analytics', 'Analytics'], ['brands', 'Brands & Work'],
@@ -63,5 +48,3 @@ export const routes = [
   },
   { path: '*', element: <Navigate to="/" replace /> },
 ]
-
-export const router = createBrowserRouter(routes)

@@ -2,7 +2,6 @@ import { Phone, VideoCamera } from '@phosphor-icons/react'
 
 const TINTS = ['#fde7d4', '#dcefe5', '#e4e0f7', '#dbeaf7', '#f7dde6', '#efe8d3']
 
-// The Figma file uses illustrated avatars; initials on a soft tint stand in for them
 export function Avatar({ name, size = 24, dark = false }) {
   const tint = TINTS[name.charCodeAt(0) % TINTS.length]
   return (

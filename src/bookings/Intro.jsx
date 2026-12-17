@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { ArrowUpRight, CalendarBlank, Handshake } from '@phosphor-icons/react'
 
-// C0 · Bookings intro, shown until weekly hours are saved for the first time
 export default function Intro() {
   const navigate = useNavigate()
   const setup = () => navigate('/bookings/availability')

@@ -1,18 +1,21 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { AuthContext } from './auth'
 
-const AuthContext = createContext(null)
 const KEY = 'creators.auth'
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     try { return JSON.parse(localStorage.getItem(KEY)) } catch { return null }
   })
-  // Details collected while moving through the sign-in steps
-  const [draft, setDraft] = useState({ email: '', phone: '', isNew: false })
+  const [draft, setDraft] = useState({ email: '', phone: '' })
 
   useEffect(() => {
-    if (user) localStorage.setItem(KEY, JSON.stringify(user))
-    else localStorage.removeItem(KEY)
+    if (!user) return localStorage.removeItem(KEY)
+    try {
+      localStorage.setItem(KEY, JSON.stringify(user))
+    } catch {
+      localStorage.setItem(KEY, JSON.stringify({ ...user, photo: null }))
+    }
   }, [user])
 
   const value = {
@@ -24,5 +27,3 @@ export function AuthProvider({ children }) {
   }
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
-
-export const useAuth = () => useContext(AuthContext)

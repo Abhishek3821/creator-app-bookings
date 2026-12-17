@@ -1,5 +1,5 @@
 import { Check } from '@phosphor-icons/react'
-import { useBookings } from '../context/BookingsContext'
+import { useBookings } from '../context/bookings'
 
 export default function Toast() {
   const { toast } = useBookings()
